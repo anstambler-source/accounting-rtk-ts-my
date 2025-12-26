@@ -2,6 +2,7 @@ import './App.css'
 import Guest from "./components/Guest";
 import Profile from "./components/Profile";
 import {Route, Routes} from "react-router";
+import ProtectedRouteProfile from "./components/ProtectedRoutes/ProtectedRouteProfile.tsx";
 
 function App() {
     // TODO: Implement token retrieval from global state logic
@@ -10,7 +11,11 @@ function App() {
     return (
         <Routes>
             <Route path="/" element={<Guest/>}/>
-            <Route path="/profile" element={<Profile/>}/>
+            <Route path="/profile" element={
+                <ProtectedRouteProfile token={token}>
+                    <Profile/>
+                </ProtectedRouteProfile>
+            }/>
         </Routes>
     )
 }
